@@ -1,97 +1,76 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Nearby Places Map App
 
-# Getting Started
+## Overview
+This project is a simple Nearby Places Map application built using
+React Native for UI and Android Native (Kotlin) for location and data handling.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+The main goal of this assignment is to demonstrate clean architecture,
+proper separation of concerns, and Android MVVM integration with React Native
+using a Native Module.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Architecture Overview
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### React Native (UI Layer)
+- Handles only UI rendering
+- Displays Google Map using react-native-maps
+- Shows markers for nearby places
+- On marker tap, shows place name and distance
+- No business logic or location handling in React Native
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
-```
+### Android Native (MVVM Architecture)
 
-## Step 2: Build and run your app
+#### Model
+- `Place`
+- Represents a nearby place with name, coordinates, and distance
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+#### Repository
+- `LocationRepository`
+- Handles:
+  - Current (mock) location
+  - Fetching nearby places (mock data)
+  - Distance calculation
+- All data operations are asynchronous
 
-### Android
+#### ViewModel
+- `MainViewModel`
+- Manages UI state
+- Calls repository functions
+- Keeps business logic separate from UI
 
-```sh
-# Using npm
-npm run android
+---
 
-# OR using Yarn
-yarn android
-```
+### Native Module Bridge
+- Android Native Module exposes nearby places data to React Native
+- React Native receives plain JSON data
+- Ensures React Native remains UI-only
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Error Handling
+- Async operations only (no blocking calls)
+- Designed to handle:
+  - Location permission denial
+  - Location services disabled (can be extended)
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+---
 
-```sh
-bundle install
-```
+## Tech Stack
+- React Native (JSX)
+- Android (Kotlin)
+- MVVM Architecture
+- Google Maps SDK (Android)
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
-```
+## Notes
+- Mock location and mock nearby places are used for simplicity
+- Focus of the assignment is architecture and native integration
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## APK
+The debug APK for this assignment is attached in the GitHub Releases section.
